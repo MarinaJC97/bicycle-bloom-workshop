@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Kromos Bicicletas (integración del bundle taller-bicis-core)
+- The domain core (src/*.js, src/ui/copy.js) and tests/ are copied verbatim from the bundle; never edit them — they are the business source of truth.
+- Visual changes live only in src/ui/react/; the user restricted design work to that folder.
+- src/routes/index.tsx mounts WorkshopApp only in the browser (ClientOnly + lazy) because the store reads localStorage on first render.
+- src/app.css is the stylesheet entry (fonts + src/ui/react/styles.css); the template src/styles.css is not loaded.
+- Template shadcn components, hooks and src/test were removed/moved so the core's architecture test (which scans src/) stays meaningful.
+- Tests: `node --test tests/*.test.js` (core), `vitest run` (tests/ui), `playwright test` (e2e on :8080). @playwright/test is pinned to the sandbox's preinstalled browser version.
+- AGENTS.kromos.md and README.kromos.md hold the original repo's docs.

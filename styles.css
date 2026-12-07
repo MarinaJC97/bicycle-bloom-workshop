@@ -1,0 +1,28 @@
+:root { --bg: #e8e8ea; --ink: #111; --yellow: #ffd400; --card: #fff; --err: #b00020; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.45; }
+.top { background: var(--ink); color: var(--yellow); padding: .6rem 1rem; display: flex; align-items: center; }
+.logo { display: flex; align-items: center; gap: .4rem; font-size: 1.15rem; }
+.ico { width: 1.8rem; height: 1.8rem; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: .5rem; top: .5rem; background: var(--yellow); color: var(--ink); padding: .4rem; z-index: 9; }
+main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+form, section { background: var(--card); border-top: .4rem solid var(--yellow); border-radius: .4rem; padding: 1rem; margin-bottom: 1rem; }
+h2 { margin: 0 0 .8rem; font-size: 1.25rem; } h2:focus { outline: none; }
+.field { margin-bottom: .8rem; } label { display: block; font-weight: 600; margin-bottom: .2rem; }
+select, input[type=date], input[type=search], textarea { width: 100%; font: inherit; padding: .55rem; border: 2px solid var(--ink); border-radius: .3rem; background: #fff; }
+.check { display: flex; align-items: center; gap: .5rem; } .check label { margin: 0; } .check input { width: 1.4rem; height: 1.4rem; accent-color: var(--ink); }
+.err { color: var(--err); margin: .2rem 0 0; min-height: 1.2em; font-size: .9rem; } [aria-invalid=true] { border-color: var(--err); }
+.btn { font: inherit; font-weight: 700; padding: .7rem 1.1rem; min-height: 2.75rem; border: 2px solid var(--ink); border-radius: .3rem; background: #fff; cursor: pointer; }
+.btn.primary { background: var(--yellow); } .btn:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--yellow); }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.review div { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: .4rem 0; border-bottom: 1px solid #ccc; } .review dt { font-weight: 700; min-width: 9rem; } .review dd { margin: 0; }
+.note { font-size: .9rem; color: #444; } .code { font-size: 1.6rem; background: var(--yellow); padding: 0 .4rem; }
+.banner { background: #fff3cd; border: 2px solid var(--ink); border-radius: .3rem; padding: .6rem .8rem; margin-bottom: 1rem; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .6rem; margin-bottom: .6rem; } .filters label { font-weight: 600; font-size: .85rem; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: .9rem; } th, td { text-align: left; padding: .4rem; border-bottom: 1px solid #ccc; white-space: nowrap; } th { background: var(--ink); color: var(--yellow); }
+.summary { font-size: .9rem; }
+/* Identidad Kromos según briefing; sin dependencias externas en ejecución. */
+:root { --bg:#E6E8EA; --ink:#1C1C1C; --yellow:#F5C518; --card:#FFFFFF; --err:#C0392B; --blue:#3D6B8C; font-family:'Source Sans 3',system-ui,sans-serif; }
+h1,h2,.logo b { font-family:'Barlow Condensed','Source Sans 3',sans-serif; }
+@media (max-width:360px) { main{padding:.65rem;} form,section{padding:.75rem;} .actions .btn{flex:1 1 100%;} .review dt{min-width:0;} }

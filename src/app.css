@@ -1,0 +1,8 @@
+/* Entrada de estilos de Kromos Bicicletas: fuentes + identidad de src/ui/react/styles.css (sin cambios). */
+@import "@fontsource/barlow-condensed/latin-500.css";
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+@import "@fontsource/source-sans-3/latin-700.css";
+@import "./ui/react/styles.css";

@@ -7,8 +7,9 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
-    setupFiles: ["./src/test/setup.ts"],
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    setupFiles: ["./tests/ui/setup-lovable.ts"],
+    include: ["tests/ui/**/*.test.tsx", "tests/ui/**/*.test.{js,jsx}"],
+    css: false,
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },

@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Identidad Kromos: escala de grises fría, tinta casi negra y amarillo de taller. */
+@theme {
+  --color-shop-bg: #e6e8ea;
+  --color-shop-ink: #1c1c1c;
+  --color-shop-yellow: #f5c518;
+  --color-shop-blue: #3d6b8c;
+  --color-shop-error: #c0392b;
+  --color-white: #ffffff;
+  --font-display: "Barlow Condensed", "Source Sans 3", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-shop-bg);
+    color: var(--color-shop-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-shop-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--color-shop-yellow);
+  }
+
+  ::selection {
+    background: var(--color-shop-yellow);
+    color: var(--color-shop-ink);
+  }
+}
+
+@layer components {
+  /* Cinta de peligro del taller: el único gesto decorativo fuerte. */
+  .hazard-rule {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-shop-yellow) 0 10px,
+      var(--color-shop-ink) 10px 20px
+    );
+  }
+
+  /* El título del paso recibe foco programático; no necesita anillo visible. */
+  [data-autofocus]:focus,
+  [data-autofocus]:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .step-link {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    letter-spacing: 0.01em;
+  }
+
+  .ticket {
+    background: var(--color-white);
+    border: 1px solid rgb(28 28 28 / 0.12);
+    border-top: 4px solid var(--color-shop-yellow);
+    border-radius: 4px 4px 8px 8px;
+    box-shadow: 0 1px 2px rgb(28 28 28 / 0.06), 0 12px 24px -18px rgb(28 28 28 / 0.35);
+  }
+
+  .cell-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgb(28 28 28 / 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
