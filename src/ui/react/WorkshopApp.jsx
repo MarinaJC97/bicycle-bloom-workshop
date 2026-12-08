@@ -12,6 +12,7 @@ import { RequestForm } from "./components/RequestForm.jsx";
 import { ReviewStep } from "./components/ReviewStep.jsx";
 import { ConfirmationStep } from "./components/ConfirmationStep.jsx";
 import { RequestsPanel } from "./components/RequestsPanel.jsx";
+import { PrivacyNotice } from "./components/PrivacyNotice.jsx";
 
 const INTRO = [
   {
@@ -31,7 +32,7 @@ const INTRO = [
 function Intro() {
   return (
     <section aria-labelledby="intro-title" className="hidden lg:block">
-      <p className="text-[0.8rem] font-semibold text-shop-ink/55">Taller de barrio, oficio de siempre</p>
+      <p className="text-[0.8rem] font-semibold text-shop-ink/55">Kromos Bicicletas · taller de barrio, oficio de siempre</p>
       <h1 id="intro-title" className="mt-2 text-[3.3rem] font-semibold leading-[0.95] tracking-[-0.02em]">
         Tu bici
         <br />
@@ -197,12 +198,13 @@ export function WorkshopApp({ store: injectedStore } = {}) {
             />
           </div>
         ) : null}
+        <PrivacyNotice />
       </main>
 
       <footer className="border-t border-shop-ink/12 py-6">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-2 px-4 text-[0.82rem] text-shop-ink/55 sm:px-6 lg:px-10">
-          <p>Taller de Bicis · demostración local, sin pagos ni cuentas.</p>
-          <p>Los datos se guardan solo en este navegador.</p>
+          <p>Kromos Bicicletas · demostración local, sin pagos ni cuentas.</p>
+          <p>Los datos se guardan solo en este navegador. <a href="#privacidad" className="font-semibold text-shop-ink underline underline-offset-2">Privacidad y cookies</a></p>
         </div>
       </footer>
     </div>

@@ -37,3 +37,4 @@ use the editor.
 - Template shadcn components, hooks and src/test were removed/moved so the core's architecture test (which scans src/) stays meaningful.
 - Tests: `node --test tests/*.test.js` (core), `vitest run` (tests/ui), `playwright test` (e2e on :8080). @playwright/test is pinned to the sandbox's preinstalled browser version.
 - AGENTS.kromos.md and README.kromos.md hold the original repo's docs.
+- Lovable platform helpers (error capture, error page, server entry) live in platform/; src/server.ts only re-exports platform/server-entry.ts. Why: the core architecture test scans all of src/ and must stay unmodified.

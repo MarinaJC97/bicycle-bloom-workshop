@@ -15,7 +15,7 @@ export function SiteHeader({ proximoCodigo }) {
           </span>
           <span>
             <span className="block font-display text-[1.6rem] font-semibold leading-none tracking-[0.02em] text-shop-yellow">
-              Taller de Bicis
+              Kromos Bicicletas
             </span>
             <span className="mt-1 block text-[0.8rem] leading-none text-white/65">Armado, puesta a punto y frenos</span>
           </span>
