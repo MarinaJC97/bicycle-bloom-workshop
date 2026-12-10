@@ -10,7 +10,7 @@ const ITEMS = [
   },
   {
     title: "Dónde se guardan y cuánto tiempo",
-    body: "Se guardan únicamente en el almacenamiento local (localStorage) de este navegador, en este dispositivo. No se envían a ningún servidor ni a terceros. Quedan ahí hasta que borres los datos del sitio desde la configuración del navegador; en modo privado se pueden perder al cerrar la ventana.",
+    body: "Se guardan únicamente en el almacenamiento local de este navegador, en este dispositivo. No se envían a ningún servidor ni a terceros. Quedan ahí hasta que borres los datos del sitio desde la configuración del navegador; en modo privado se pueden perder al cerrar la ventana.",
   },
   {
     title: "Limitaciones",

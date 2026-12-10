@@ -1,7 +1,8 @@
 import { EMPTY_FILTERS } from "../../copy.js";
 import { dateText, rangeText } from "../../copy.js";
+import { serviceLabel } from "../serviceLabels.js";
 
-function FilterSelect({ name, label, value, options, onChange }) {
+function FilterSelect({ name, label, value, options, onChange, labelOf = option => option }) {
   return (
     <label className="flex flex-col gap-1 text-[0.8rem] font-semibold text-shop-ink/70">
       {label}
@@ -14,7 +15,7 @@ function FilterSelect({ name, label, value, options, onChange }) {
         <option value="">Todos</option>
         {options.map(option => (
           <option key={option} value={option}>
-            {option}
+            {labelOf(option)}
           </option>
         ))}
       </select>
@@ -60,6 +61,7 @@ export function RequestsPanel({ requests, summary, filters, options, onChange, o
           label="Servicio"
           value={filters.servicio}
           options={options.servicios.map(servicio => servicio.nombre)}
+          labelOf={serviceLabel}
           onChange={onChange}
         />
         <FilterDate name="desde" label="Desde" value={filters.desde} onChange={onChange} />
@@ -126,7 +128,7 @@ export function RequestsPanel({ requests, summary, filters, options, onChange, o
                   </td>
                   <td className="col-span-2 lg:table-cell lg:whitespace-nowrap">
                     <span className="cell-label lg:hidden">Servicio </span>
-                    {request.servicio}
+                    {serviceLabel(request.servicio)}
                     {request.frenosHidraulicos ? <span className="text-shop-ink/55"> (frenos hid.)</span> : null}
                   </td>
                   <td className="col-span-2 lg:table-cell lg:whitespace-nowrap">

@@ -13,6 +13,7 @@ import { ReviewStep } from "./components/ReviewStep.jsx";
 import { ConfirmationStep } from "./components/ConfirmationStep.jsx";
 import { RequestsPanel } from "./components/RequestsPanel.jsx";
 import { PrivacyNotice } from "./components/PrivacyNotice.jsx";
+import { HOURS } from "./serviceLabels.js";
 
 const INTRO = [
   {
@@ -57,9 +58,22 @@ function Intro() {
         ))}
       </ul>
 
+      <div className="mt-6">
+        <h3 className="text-[1.2rem] font-semibold">Horarios del taller</h3>
+        <dl className="mt-1 text-[0.92rem] text-shop-ink/70">
+          {HOURS.map(item => (
+            <div key={item.days} className="flex gap-2">
+              <dt className="font-semibold">{item.days}:</dt>
+              <dd>{item.time}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-1 text-[0.8rem] text-shop-ink/55">Horarios informativos. Domingos cerrado.</p>
+      </div>
+
       <div className="mt-6 flex items-center gap-3 text-[0.85rem] text-shop-ink/60">
         <span className="hazard-rule h-1.5 w-14 shrink-0 rounded-full" aria-hidden="true" />
-        Sin pagos online. El precio final se define al revisar la bici.
+        Sin pagos online. El precio definitivo lo determina el taller al revisar la bicicleta.
       </div>
     </section>
   );
@@ -161,6 +175,9 @@ export function WorkshopApp({ store: injectedStore } = {}) {
             <div className="lg:hidden">
               <h1 className="text-[2.2rem] font-semibold leading-[1.02]">Tu bici lista para salir.</h1>
               <p className="mt-2 text-[0.95rem] text-shop-ink/65">Pedí un turno en dos minutos.</p>
+              <p className="mt-1 text-[0.85rem] text-shop-ink/60">
+                Horarios: {HOURS.map(item => `${item.days.toLowerCase()} de ${item.time}`).join(" · ")}.
+              </p>
             </div>
 
             <div className="mt-5 lg:mt-0">
@@ -173,7 +190,7 @@ export function WorkshopApp({ store: injectedStore } = {}) {
               {blocked ? null : view.step === "review" ? (
                 <ReviewStep view={view} onBack={handleBack} onConfirm={handleConfirm} busy={busy} />
               ) : view.step === "confirmed" ? (
-                <ConfirmationStep view={view} onNew={handleNew} />
+                <ConfirmationStep view={view} onNew={handleNew} request={state?.requests.find(r => r.id === view.confirmation?.requestId)} />
               ) : (
                 <RequestForm
                   view={view}

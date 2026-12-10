@@ -2,11 +2,12 @@ import { useEffect, useRef } from "react";
 import { Field, Select, TextArea, DateInput, Checkbox } from "./Fields.jsx";
 import { SubmitButton } from "./Button.jsx";
 import { money } from "../../copy.js";
+import { serviceLabel, serviceUnit, HOURS_TEXT } from "../serviceLabels.js";
 
 // Estimación en vivo a partir de la tarifa base del catálogo, solo como referencia.
 function startingPrice(servicios, servicio) {
   const found = servicios.find(item => item.nombre === servicio);
-  return found ? money(found.base) : null;
+  return found ? `${money(found.base)}${serviceUnit(servicio) ? ` ${serviceUnit(servicio)}` : ""}` : null;
 }
 
 export function RequestForm({ view, onSubmit, onFieldChange, focusError }) {
@@ -83,7 +84,10 @@ export function RequestForm({ view, onSubmit, onFieldChange, focusError }) {
             id="servicio"
             value={data.servicio}
             onChange={value => onFieldChange("servicio", value)}
-            options={options.servicios.map(servicio => ({ value: servicio.nombre, label: servicio.nombre }))}
+            options={options.servicios.map(servicio => ({
+              value: servicio.nombre,
+              label: `${serviceLabel(servicio.nombre)} · ${money(servicio.base)}${serviceUnit(servicio.nombre) ? ` ${serviceUnit(servicio.nombre)}` : ""}`,
+            }))}
             placeholder="Elegí un servicio"
             {...errorProps("servicio")}
           />
@@ -114,6 +118,7 @@ export function RequestForm({ view, onSubmit, onFieldChange, focusError }) {
 
         <Field id="fecha" label="Día en que la vas a traer" error={errors.fecha} className="sm:col-span-2 sm:max-w-[19rem]">
           <DateInput id="fecha" value={data.fecha} onChange={value => onFieldChange("fecha", value)} {...errorProps("fecha")} />
+          <p className="mt-1 text-[0.82rem] text-shop-ink/60">Recibimos bicis de {HOURS_TEXT.charAt(0).toLowerCase() + HOURS_TEXT.slice(1)} Los domingos está cerrado.</p>
         </Field>
       </div>
 

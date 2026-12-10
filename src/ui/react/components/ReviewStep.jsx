@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Button } from "./Button.jsx";
 import { dateText, rangeText } from "../../copy.js";
+import { serviceLabel } from "../serviceLabels.js";
 
 export function ReviewStep({ view, onBack, onConfirm, busy }) {
   const headingRef = useRef(null);
@@ -11,7 +12,7 @@ export function ReviewStep({ view, onBack, onConfirm, busy }) {
   const data = view.draft.data;
   const rows = [
     ["Bicicleta", `${data.tipo}, rodado ${data.rodado}`],
-    ["Servicio", data.servicio],
+    ["Servicio", serviceLabel(data.servicio)],
     ["Frenos hidráulicos", data.frenosHidraulicos ? "Sí" : "No"],
     ["Descripción", data.descripcion.trim() || "Sin descripción"],
     ["Día de entrega", dateText(data.fecha)],
@@ -37,7 +38,7 @@ export function ReviewStep({ view, onBack, onConfirm, busy }) {
       </dl>
 
       <div className="mt-4 rounded-[3px] border-l-4 border-shop-yellow bg-shop-bg px-4 py-3 text-[0.9rem] text-shop-ink/75">
-        El precio es orientativo. El taller define el precio final después de revisar la bici.
+        El precio es orientativo. El precio definitivo lo determina el taller después de revisar la bicicleta.
       </div>
 
       <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">

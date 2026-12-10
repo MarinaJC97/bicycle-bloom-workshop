@@ -2,8 +2,9 @@ import { useEffect, useRef } from "react";
 import { Button } from "./Button.jsx";
 import { rangeText, dateText } from "../../copy.js";
 import { CheckIcon } from "./icons.jsx";
+import { serviceLabel } from "../serviceLabels.js";
 
-export function ConfirmationStep({ view, onNew }) {
+export function ConfirmationStep({ view, onNew, request }) {
   const headingRef = useRef(null);
   useEffect(() => {
     headingRef.current?.focus();
@@ -31,22 +32,30 @@ export function ConfirmationStep({ view, onNew }) {
           <p className="mt-1 font-display text-[3rem] font-bold leading-none tracking-[0.02em] sm:text-[3.6rem]">
             {confirmation.code}
           </p>
-          <p className="mt-2 text-[0.9rem] text-shop-ink/70">Guardalo para consultarnos.</p>
+          <p className="mt-2 text-[0.9rem] text-shop-ink/70">Guardalo para mostrarlo cuando traigas la bici. La solicitud se guardó solo en este navegador.</p>
         </div>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <div>
-            <p className="cell-label">Precio estimado</p>
-            <p className="mt-1 text-[1.15rem] font-semibold">{rangeText(confirmation.range)}</p>
-          </div>
-          <div>
-            <p className="cell-label">Día de entrega</p>
-            <p className="mt-1 text-[1.15rem]">{dateText(confirmation.fecha)}</p>
-          </div>
-        </div>
+        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+          {[
+            ["Estado", request?.status ?? "Recibido"],
+            ["Precio estimado", rangeText(confirmation.range)],
+            ["Bicicleta", request ? `${request.tipo}, rodado ${request.rodado}` : "—"],
+            ["Servicio", serviceLabel(confirmation.servicio)],
+            ["Frenos hidráulicos", request ? (request.frenosHidraulicos ? "Sí" : "No") : "—"],
+            ["Día de entrega", dateText(confirmation.fecha)],
+            ["Descripción", request?.descripcion?.trim() || "Sin descripción"],
+          ].map(([label, value]) => (
+            <div key={label} className="min-w-0">
+              <dt className="cell-label">{label}</dt>
+              <dd className="m-0 mt-1 break-words text-[1.05rem] font-semibold" data-confirm={label}>
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <p className="mt-5 max-w-[54ch] text-[0.9rem] text-shop-ink/65">
-          Es un precio orientativo: el taller define el precio definitivo después de revisar la bicicleta.
+          Es un rango orientativo: el precio definitivo lo determina el taller después de revisar la bicicleta.
         </p>
 
         <Button variant="primary" onClick={onNew} className="mt-6 w-full sm:w-auto">
