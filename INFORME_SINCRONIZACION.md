@@ -1,5 +1,41 @@
 # Sincronización con GitHub — estado del commit
 
+## Actualización verificada — 11 de diciembre de 2026
+
+Este apartado reemplaza el estado de bloqueo descrito en el informe histórico de abajo.
+
+- Repositorio existente: `MarinaJC97/partners-kodarvia.com`, rama `main`.
+- Entrega completa: commit `97b1a30f1a5aa6142642d312f00b0276fc544d8f`.
+- Padre: `5d98854a203e74333411adc8b3d7e526779e0009`; se conserva el historial previo.
+- Actualización de main sin fuerza; verificada por lectura posterior de la referencia.
+- 100 archivos locales comparados por hash con el árbol remoto: todos coinciden.
+- Ningún archivo anterior eliminado, incluidos ZIP, bundle y subcarpeta histórica.
+- Núcleo, reglas, comandos, modelos, migraciones, almacenamiento y sus pruebas coinciden con los archivos originales del remoto.
+- Se utilizó la conexión autorizada «MarinaJC97's GitHub API»; no se creó otro repositorio ni se modificó la configuración de Git sync de Lovable.
+
+### Correcciones entregadas
+
+- Nombres, importes y unidades visibles del catálogo; horarios informativos.
+- Confirmación con estado, bicicleta, servicio, frenos, descripción, fecha, código y rango, leídos del pedido persistido.
+- Aclaración de demostración local, sin envío al taller; aviso de privacidad sin afectar la prueba de arquitectura.
+- README completo con Node 24.23.0, instalación, desarrollo, pruebas, compilación, estructura, persistencia, semilla y URL.
+- Prueba adicional de confirmación real en los tres tamaños, sin reducir cobertura existente.
+
+Archivos de presentación afectados: `src/ui/react/WorkshopApp.jsx`, `src/ui/react/serviceLabels.js` y `src/ui/react/components/{RequestForm,ReviewStep,ConfirmationStep,RequestsPanel,PrivacyNotice}.jsx`. Documentación: `README.md`, `AGENTS.md`, `roadmap.md` y este informe. Prueba nueva: `e2e/delivery.spec.mjs`.
+
+### Verificación
+
+- Núcleo: **80/80**, 0 fallos.
+- Interfaz: **7/7**, 0 fallos.
+- Recorridos completos: **21/21**, 0 fallos, móvil 390, tablet 768 y escritorio 1365.
+- Compilación automática de Lovable: **build OK**.
+- Revisión visual adicional: confirmación correcta con $48.000 a $67.000, sin desbordamiento horizontal ni errores de ejecución en los tres tamaños.
+- Ya cumplidos por el núcleo: rodados, fechas, cálculo, revisión y retorno, idempotencia, persistencia, errores de guardado, conflictos, migraciones, semilla, propuestas, actores y conservación de precios/eventos históricos.
+
+Límite conservado: el núcleo no implementa un comando de ajuste de pedidos históricos (lo documenta README.kromos.md); no se inventó ni se modificó esa lógica. El sitio publicado existente no se actualizó mediante esta entrega: guardar en GitHub no equivale a publicar la nueva versión de Lovable.
+
+---
+
 ## Resumen
 
 El proyecto está **commiteado localmente** en `/home/ubuntu/project/taller-bicis-core`,
