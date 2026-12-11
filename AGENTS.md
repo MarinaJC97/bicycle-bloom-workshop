@@ -38,3 +38,5 @@ use the editor.
 - Tests: `node --test tests/*.test.js` (core), `vitest run` (tests/ui), `playwright test` (e2e on :8080). @playwright/test is pinned to the sandbox's preinstalled browser version.
 - AGENTS.kromos.md and README.kromos.md hold the original repo's docs.
 - Lovable platform helpers (error capture, error page, server entry) live in platform/; src/server.ts only re-exports platform/server-entry.ts. Why: the core architecture test scans all of src/ and must stay unmodified.
+- Presentation labels and informative hours stay in src/ui/react/serviceLabels.js; preserve domain service values so visual copy cannot change calculations or filters.
+- Confirmation details read the persisted request by confirmation.requestId, because the domain clears the draft after successful confirmation.

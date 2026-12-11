@@ -45,8 +45,8 @@ function Intro() {
         </span>
       </h1>
       <p className="mt-5 max-w-[40ch] text-[1.02rem] text-shop-ink/70">
-        Pedí un turno en dos minutos. Contanos qué bici tenés y qué le pasa; nosotros te confirmamos el día y el precio
-        estimado.
+        Contanos qué bici tenés y qué le pasa para obtener un presupuesto orientativo.
+        Esta demostración guarda la solicitud en tu navegador; no la envía al taller.
       </p>
 
       <ul className="mt-8 divide-y divide-shop-ink/12 border-y border-shop-ink/12">
