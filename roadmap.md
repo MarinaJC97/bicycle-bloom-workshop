@@ -8,5 +8,5 @@
 
 ## Revisión final
 - [x] Corregir textos de demostración, errores y documentación sin cambiar el núcleo.
-- [ ] Ejecutar núcleo, interfaz, E2E y verificar compilación y consola.
+- [x] Ejecutar núcleo (80/80), interfaz (7/7), E2E (21/21); compilación OK y consola sin errores.
 - [ ] Guardar en GitHub main conservando historial y publicar; entregar enlaces comprobados.
