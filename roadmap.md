@@ -5,3 +5,8 @@
 - [x] Verificar presentación y recorrido real en móvil, tablet y escritorio; ejecutar todas las pruebas (80 núcleo, 7 interfaz, 21 recorridos).
 - [x] Guardar entrega en GitHub conservando su historial y todos los archivos anteriores (97b1a30).
 - [x] Comprobar la actualización de main y documentar los resultados exactos: 100 archivos coincidentes, ninguno histórico perdido.
+
+## Revisión final
+- [x] Corregir textos de demostración, errores y documentación sin cambiar el núcleo.
+- [ ] Ejecutar núcleo, interfaz, E2E y verificar compilación y consola.
+- [ ] Guardar en GitHub main conservando historial y publicar; entregar enlaces comprobados.

@@ -24,7 +24,7 @@ export function SiteHeader({ proximoCodigo }) {
           <span className="hidden sm:inline">Buenos Aires</span>
           {proximoCodigo ? (
             <span className="rounded-[3px] border border-white/20 px-2.5 py-1">
-              Próximo turno <b className="font-semibold text-shop-yellow">{proximoCodigo}</b>
+              Próximo código de solicitud <b className="font-semibold text-shop-yellow">{proximoCodigo}</b>
             </span>
           ) : null}
         </div>

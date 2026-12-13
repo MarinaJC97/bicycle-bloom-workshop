@@ -25,7 +25,7 @@ export function ReviewStep({ view, onBack, onConfirm, busy }) {
         Revisá tu solicitud
       </h2>
       <p className="mt-1.5 text-[0.95rem] text-shop-ink/65">
-        Si algo está mal, volvé y corregilo. Al confirmar se guarda el turno.
+        Si algo está mal, volvé y corregilo. Al confirmar se guarda la solicitud en este navegador. No se envía al taller ni se reserva una cita real.
       </p>
 
       <dl className="mt-6 divide-y divide-shop-ink/12 border-y border-shop-ink/12">

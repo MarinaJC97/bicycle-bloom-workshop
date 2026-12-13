@@ -75,7 +75,7 @@ test("crear una solicitud: completo, revisión, volver, modificar, confirmar y p
   await expect(page.locator("#step")).toContainText("Frena mal y hace ruido");
 
   await page.getByRole("button", { name: "Confirmar solicitud" }).click();
-  await expect(page.getByRole("heading", { name: "¡Listo, recibimos tu solicitud!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¡Listo! Tu solicitud quedó guardada en este navegador" })).toBeVisible();
   await expect(page.locator("#step")).toContainText("P-0006");
   await expect(page.locator("#step")).toContainText("$48.000 a $67.000");
 
@@ -202,7 +202,7 @@ test("recuperación ante cuota excedida: avisa, no confirma en falso y reintenta
   await page.getByRole("button", { name: "Confirmar solicitud" }).click();
   await expect(page.locator("main")).toContainText("No hay espacio para guardar");
   await expect(page.getByRole("heading", { name: "Revisá tu solicitud" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "¡Listo, recibimos tu solicitud!" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "¡Listo! Tu solicitud quedó guardada en este navegador" })).toHaveCount(0);
   expect(await page.evaluate(k => localStorage.getItem(k), KEY)).toBe(before);
 
   // Al liberar espacio, reintentar conserva el código y no duplica.

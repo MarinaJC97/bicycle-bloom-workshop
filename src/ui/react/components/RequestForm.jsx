@@ -45,12 +45,13 @@ export function RequestForm({ view, onSubmit, onFieldChange, focusError }) {
             Contanos qué necesita tu bici
           </h2>
           <p className="mt-1.5 max-w-[46ch] text-[0.95rem] text-shop-ink/65">
-            Revisamos la solicitud antes de confirmar el turno. No se guarda nada hasta que la confirmes.
+            Revisá los datos antes de confirmar la solicitud. No se guarda nada hasta que la confirmes; no se envía al taller.
           </p>
         </div>
         {from ? (
           <p className="rounded-[3px] bg-shop-bg px-3 py-2 text-[0.85rem] text-shop-ink/70">
             Desde <b className="font-sans text-shop-ink">{from}</b>
+            <span className="mt-1 block">Tarifa base orientativa, no el presupuesto completo.</span>
           </p>
         ) : null}
       </div>
@@ -118,7 +119,7 @@ export function RequestForm({ view, onSubmit, onFieldChange, focusError }) {
 
         <Field id="fecha" label="Día en que la vas a traer" error={errors.fecha} className="sm:col-span-2 sm:max-w-[19rem]">
           <DateInput id="fecha" value={data.fecha} onChange={value => onFieldChange("fecha", value)} {...errorProps("fecha")} />
-          <p className="mt-1 text-[0.82rem] text-shop-ink/60">Recibimos bicis de {HOURS_TEXT.charAt(0).toLowerCase() + HOURS_TEXT.slice(1)} Los domingos está cerrado.</p>
+          <p className="mt-1 text-[0.82rem] text-shop-ink/60">Horarios informativos: {HOURS_TEXT.charAt(0).toLowerCase() + HOURS_TEXT.slice(1)} Los domingos está cerrado.</p>
         </Field>
       </div>
 

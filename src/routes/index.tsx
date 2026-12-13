@@ -10,9 +10,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Kromos Bicicletas — Pedí tu presupuesto" },
-      { name: "description", content: "Pedí presupuesto para el service de tu bicicleta en Kromos Bicicletas." },
+      { name: "description", content: "Solicitá un presupuesto orientativo para tu bici en Kromos Bicicletas. Demostración local: no se envían datos al taller ni se reservan citas." },
       { property: "og:title", content: "Kromos Bicicletas — Pedí tu presupuesto" },
-      { property: "og:description", content: "Pedí presupuesto para el service de tu bicicleta en Kromos Bicicletas." },
+      { property: "og:description", content: "Solicitá un presupuesto orientativo para tu bici en Kromos Bicicletas. Demostración local: no se envían datos al taller ni se reservan citas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const fallback = <noscript>Necesitás activar JavaScript para pedir un turno.</noscript>;
+  const fallback = <noscript>Necesitás activar JavaScript para solicitar un presupuesto.</noscript>;
   return (
     <ClientOnly fallback={fallback}>
       <Suspense fallback={null}>

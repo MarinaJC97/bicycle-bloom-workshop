@@ -71,7 +71,7 @@ describe("interfaz React sobre el núcleo existente", () => {
     await user.click(screen.getByRole("button", { name: "Revisar solicitud" }));
     await user.click(screen.getByRole("button", { name: "Confirmar solicitud" }));
     // La confirmación se aplaza un tick para poder mostrar "Confirmando…"; se espera el resultado real.
-    const heading = await screen.findByRole("heading", { name: "¡Listo, recibimos tu solicitud!" });
+    const heading = await screen.findByRole("heading", { name: "¡Listo! Tu solicitud quedó guardada en este navegador" });
     const confirmation = heading.closest("section");
     expect(within(confirmation).getByText("P-0006")).toBeTruthy();
     expect(within(confirmation).getByText("$48.000 a $67.000")).toBeTruthy();

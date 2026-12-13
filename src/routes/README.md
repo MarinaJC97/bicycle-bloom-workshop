@@ -1,21 +1,9 @@
-# Routes
+# Rutas de Kromos Bicicletas
 
-TanStack Start uses **file-based routing**. Every `.tsx` file in this directory
-defines a route. Do **not** create `src/pages/`, `src/routes/_app/index.tsx`, or
-`app/layout.tsx` — those are Next.js / Remix conventions. The only root layout
-is `src/routes/__root.tsx`.
+La única página de contenido actual es `/`, definida en `src/routes/index.tsx`. Monta `WorkshopApp` desde `src/ui/react/WorkshopApp.jsx` mediante carga diferida, `ClientOnly` y `Suspense`: la aplicación se inicia únicamente en el navegador porque utiliza almacenamiento local. El mensaje sin JavaScript explica que es necesario activarlo para solicitar un presupuesto.
 
-## Conventions
+`src/routes/__root.tsx` define el marco compartido, los estilos, los metadatos generales, el proveedor de consultas y los mensajes de página no encontrada y error. Conservá `<Outlet />`, que muestra la página hija, y los elementos de documento de TanStack Start.
 
-| File | URL |
-| --- | --- |
-| `index.tsx` | `/` |
-| `about.tsx` | `/about` |
-| `users/index.tsx` | `/users` |
-| `users/$id.tsx` | `/users/:id` (dynamic — bare `$`, no curly braces) |
-| `posts/{-$category}.tsx` | `/posts/:category?` (optional segment) |
-| `files/$.tsx` | `/files/*` (splat — read via `_splat` param, never `*`) |
-| `_layout.tsx` | layout route (renders children via `<Outlet />`) |
-| `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
+Para añadir una página, creá su archivo `.tsx` en `src/routes/` con `createFileRoute`, su contenido y sus propios metadatos. El nombre del archivo define la dirección; no agregues enlaces a páginas inexistentes. Los marcos de rutas deben renderizar `<Outlet />`. No añadas otro archivo que reclame `/`.
 
-`routeTree.gen.ts` is auto-generated. Don't edit it by hand.
+`src/routeTree.gen.ts` se genera automáticamente: no lo edites a mano. No existen carpetas `src/rutas`, `plataforma`, `pruebas` ni `público`: los nombres reales son `src/routes`, `platform`, `tests` y `public`.

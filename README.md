@@ -1,12 +1,14 @@
 # Kromos Bicicletas
 
-Landing y aplicación de demostración para pedir presupuesto de service de bicicletas. Sin cuentas de usuario, sin backend y sin pagos: todo se guarda en el navegador.
+Landing y aplicación de demostración para pedir presupuesto de service de bicicletas. Sin cuentas de usuario, sin backend, sin pagos, sin envíos al taller ni reservas reales: las solicitudes se guardan únicamente en el navegador.
+
+**Tecnologías:** React 19, Vite 8, Tailwind CSS 4 y TanStack Start. La interfaz conserva Barlow Condensed y Source Sans 3.
 
 **URL publicada:** https://bicycle-bloom-workshop.lovable.app
 
 ## Requisitos
 
-- **Node.js 24.23.0** (versión exacta con la que se verificó; mínimo Node 22).
+- **Node.js 24.23.0** fue la versión utilizada en la verificación anterior; no está fijada mediante `engines` en `package.json`.
 - npm 10+ o bun 1.x.
 
 ## Comandos
@@ -20,6 +22,7 @@ Landing y aplicación de demostración para pedir presupuesto de service de bici
 | Recorrido completo (Playwright, móvil/tablet/escritorio) | `npm run test:e2e` |
 | Todas las pruebas | `npm run test:all` |
 | Compilar | `npm run build` |
+| Verificar compatibilidad del núcleo | `npm run verify` |
 
 Para el recorrido completo hace falta un Chromium instalado (`npx playwright install chromium`).
 
@@ -38,6 +41,7 @@ src/
 platform/                                ayudas de Lovable (captura de errores, servidor)
 tests/                                   pruebas del núcleo (node:test) y de interfaz (vitest)
 e2e/                                     recorridos en navegador real (Playwright)
+public/                                  archivos públicos del sitio
 README.kromos.md, AGENTS.kromos.md       documentación original del repositorio
 ```
 
@@ -47,7 +51,7 @@ README.kromos.md, AGENTS.kromos.md       documentación original del repositorio
 - Catálogo: Armado de bicicleta nueva $45.000 · Puesta a punto completa $38.000 · Mantenimiento básico $22.000 · Centrado de rueda $12.000 por rueda · Purgado hidráulico $18.000 por freno.
 - Presupuesto: mínimo = tarifa base (+ $10.000 en puesta a punto con frenos hidráulicos); máximo = mínimo × 1,4 redondeado al millar. Ejemplo: puesta a punto con frenos hidráulicos, $48.000 a $67.000.
 - Fecha: posterior a hoy y nunca domingo. Horarios informativos: lunes a viernes de 9 a 20 h y sábados de 9 a 13 h.
-- Revisión obligatoria antes de confirmar; se puede volver sin perder datos. La confirmación muestra el código correlativo `P-####`, los datos, el estado «Recibido» y el rango orientativo. El precio definitivo lo determina el taller al revisar la bicicleta.
+- Flujo formulario → revisión → confirmación. Revisión obligatoria antes de confirmar; se puede volver sin perder datos. La confirmación muestra el código correlativo `P-####`, los datos, el estado de demostración «Recibido» y el rango orientativo. Este estado no significa que el taller recibió los datos. El precio definitivo lo determina el taller al revisar la bicicleta.
 - Panel con filtros, indicadores y resumen calculados sobre lo guardado.
 
 ## Persistencia local y límites
@@ -57,6 +61,10 @@ README.kromos.md, AGENTS.kromos.md       documentación original del repositorio
 - Detecta cambios desde otra pestaña (conflicto de revisión).
 - Datos dañados o de versión desconocida: no se tocan, se guarda una copia de diagnóstico y se bloquean los guardados; no se reinicia la semilla sola.
 - Límites: los datos viven solo en ese navegador y dispositivo. El taller no los recibe, no se sincronizan entre equipos y se pierden si se borran los datos del sitio.
+
+Las migraciones convierten los datos de las versiones 1 → 2 → 3, sin sustituir el núcleo. Ante un bloqueo por datos dañados, se puede elegir explícitamente «Empezar de cero», conservando la copia de diagnóstico.
+
+**Limitación conocida:** no existe un comando implementado para aplicar correcciones históricas a pedidos ya creados. Esta revisión no lo añade.
 
 ## Semilla
 

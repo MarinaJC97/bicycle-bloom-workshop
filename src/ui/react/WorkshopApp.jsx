@@ -174,7 +174,7 @@ export function WorkshopApp({ store: injectedStore } = {}) {
           <div className="min-w-0">
             <div className="lg:hidden">
               <h1 className="text-[2.2rem] font-semibold leading-[1.02]">Tu bici lista para salir.</h1>
-              <p className="mt-2 text-[0.95rem] text-shop-ink/65">Pedí un turno en dos minutos.</p>
+              <p className="mt-2 text-[0.95rem] text-shop-ink/65">Solicitá un presupuesto para tu bici.</p>
               <p className="mt-1 text-[0.85rem] text-shop-ink/60">
                 Horarios: {HOURS.map(item => `${item.days.toLowerCase()} de ${item.time}`).join(" · ")}.
               </p>

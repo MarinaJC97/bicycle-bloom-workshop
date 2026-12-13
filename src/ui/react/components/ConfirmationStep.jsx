@@ -24,15 +24,15 @@ export function ConfirmationStep({ view, onNew, request }) {
           Solicitud guardada
         </p>
         <h2 id="h-step" tabIndex={-1} data-autofocus ref={headingRef} className="mt-2 text-[1.9rem] sm:text-[2.3rem]">
-          ¡Listo, recibimos tu solicitud!
+          ¡Listo! Tu solicitud quedó guardada en este navegador
         </h2>
 
         <div className="mt-6 rounded-[4px] border-2 border-dashed border-shop-ink/35 bg-shop-bg p-5">
-          <p className="cell-label">Tu código de turno</p>
+          <p className="cell-label">Código de solicitud</p>
           <p className="mt-1 font-display text-[3rem] font-bold leading-none tracking-[0.02em] sm:text-[3.6rem]">
             {confirmation.code}
           </p>
-          <p className="mt-2 text-[0.9rem] text-shop-ink/70">Guardalo para mostrarlo cuando traigas la bici. La solicitud se guardó solo en este navegador.</p>
+          <p className="mt-2 text-[0.9rem] text-shop-ink/70">Guardá este código como referencia. Los datos se guardan únicamente en este navegador y no se envían al taller. No se reserva una cita real.</p>
         </div>
 
         <dl className="mt-5 grid gap-4 sm:grid-cols-2">
